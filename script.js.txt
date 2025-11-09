@@ -1,0 +1,19 @@
+// 1. Encontra TODOS os títulos de projeto (os h3) na página.
+const projectTitles = document.querySelectorAll('.project h3');
+
+// 2. Para CADA um dos títulos que ele encontrou...
+projectTitles.forEach(title => {
+
+    // 3. ... adicione um "ouvinte de evento" que espera por um clique.
+    title.addEventListener('click', () => {
+
+        // 4. Quando um clique acontece, encontre o conteúdo do projeto
+        //    (que é o elemento "irmão" logo depois do título).
+        const content = title.nextElementSibling;
+
+        // 5. "Alterne" a classe 'hidden'. 
+        //    Se o conteúdo tem a classe, ele a remove (mostrando o conteúdo).
+        //    Se não tem, ele a adiciona (escondendo o conteúdo).
+        content.classList.toggle('hidden');
+    });
+});
